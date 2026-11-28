@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Shapes a DSE Result</title>
+<meta name="description" content="Six factors linked to HKDSE results, 2017–2025, from official HKEAA and EDB open data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============================== tokens ============================== */
+:root {
+  --paper: #f4efe6;  --card: #fbf8f2;  --ink: #1e1c19;  --ink2: #57524a;  --muted: #8d877b;
+  --line: #e2dbcd;   --a: #2a78d6;     --b: #eb6834;   --gold: #e7a83a;
+  --night: #0c1222;  --night2: #141c33;
+  --display: "Fraunces", Georgia, serif;
+  --sans: "DM Sans", "Noto Sans TC", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 var(--sans); }
+main { max-width: 1120px; margin: 0 auto; padding: 0 20px 80px; }
+button { font: inherit; color: inherit; }
+a { color: var(--a); }
+
+/* ============================== hero + layout ============================== */
+.hero { padding: 64px 0 36px; display: grid; gap: 20px; }
+.eyebrow { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--b); font-weight: 700; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(40px, 7vw, 76px); line-height: 1.02; margin: 0; letter-spacing: -.02em; }
+h1 .zh { display: block; font-size: .5em; color: var(--ink2); font-weight: 700; margin-top: 10px; letter-spacing: 0; }
+.lede { font-size: clamp(17px, 2vw, 20px); color: var(--ink2); max-width: 720px; margin: 0; }
+.index { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.index a { text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line);
+           border-radius: 999px; padding: 10px 16px; min-height: 44px; display: inline-flex; gap: 8px; align-items: center; font-size: 14px; }
+.index a:hover { border-color: var(--ink); }
+.index a span { font-family: var(--display); font-weight: 700; color: var(--b); }
+
+.factor { padding: 64px 0 24px; border-top: 1px solid var(--line); }
+.head { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: baseline; margin-bottom: 8px; }
+.num { font-family: var(--display); font-size: 56px; line-height: 1; color: var(--b); font-weight: 700; grid-row: span 2; }
+h2 { font-family: var(--display); font-weight: 700; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; margin: 0; letter-spacing: -.01em; }
+h2 small { font-family: var(--sans); font-size: 15px; font-weight: 700; color: var(--muted); margin-left: 8px; letter-spacing: 0; }
+.q { margin: 0; color: var(--ink2); font-size: 17px; }
+/* the one-line takeaway at the top of every section */
+.story { font-family: var(--display); font-weight: 500; font-size: clamp(21px, 2.6vw, 28px); line-height: 1.3; margin: 22px 0 6px;
+         max-width: 900px; min-height: 2.6em; }
+.story b { font-weight: 700; }
+.story .fa { color: var(--a); } .story .ma { color: var(--b); } .story .hl { background: linear-gradient(transparent 62%, #f6d9a8 62%); }
+.story2 { color: var(--ink2); font-size: 16px; margin: 0 0 6px; max-width: 820px; }
+.howto { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: var(--ink2); margin: 16px 0 20px; }
+.note { font-size: 13px; color: var(--muted); margin: 18px 0 0; }
+.note b { color: var(--ink2); }
+.src { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.key { display: inline-flex; align-items: center; gap: 6px; }
+.dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex: none; }
+
+.toggle { display: inline-flex; flex-wrap: wrap; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 4px; gap: 2px; }
+.toggle button { border: 0; background: transparent; border-radius: 999px; padding: 0 16px; min-height: 40px; cursor: pointer; color: var(--ink2); }
+.toggle button[aria-pressed="true"] { background: var(--ink); color: var(--paper); font-weight: 700; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 18px; }
+.yearbox { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 260px; }
+.yearbox input[type=range] { flex: 1; accent-color: var(--ink); height: 44px; }
+.yrbig { font-family: var(--display); font-size: 34px; font-weight: 700; line-height: 1; min-width: 2.6em; }
+.pill { border: 1px solid var(--line); background: var(--card); border-radius: 999px; min-height: 44px; padding: 0 18px; cursor: pointer; }
+.pill:hover { border-color: var(--ink); }
+
+/* ============================== 1 seesaw ============================== */
+.seesaws { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.saw { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 14px 10px; }
+.saw svg { width: 100%; height: auto; display: block; overflow: visible; }
+.saw .plank { transition: transform 1.3s cubic-bezier(.3, 1.6, .5, 1); transform-box: view-box; }
+.saw h3 { margin: 4px 0 0; font-size: 15px; display: flex; justify-content: space-between; align-items: flex-start; }
+.saw h3 .nm small { display: block; color: var(--muted); font-weight: 400; font-size: 12px; }
+.saw h3 .gap { font-size: 15px; font-weight: 700; white-space: nowrap; padding-left: 8px; }
+.saw .flag { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.saw.small { opacity: .62; }
+.saw.off .plank { opacity: .25; }
+.saw text { font-family: var(--sans); }
+.more { margin-top: 16px; }
+
+/* ============================== 2 exam hall ============================== */
+.yearbars { display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; margin: 0 0 18px; max-width: 640px; }
+.yearbars button { border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 6px 2px 4px; cursor: pointer;
+                   display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 92px; justify-content: flex-end; }
+.yearbars button i { display: block; width: 60%; background: var(--b); border-radius: 3px 3px 0 0; transition: height .6s; }
+.yearbars button span { font-size: 11.5px; color: var(--ink2); }
+.yearbars button em { font-style: normal; font-size: 11px; font-weight: 700; }
+.yearbars button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.halls { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.hall { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+.hall h3 { margin: 0; font-size: 15px; color: var(--ink2); font-weight: 500; }
+.hall .big { font-family: var(--display); font-size: 44px; font-weight: 700; line-height: 1.1; }
+.hall .big small { font-family: var(--sans); font-size: 15px; color: var(--ink2); font-weight: 500; }
+.hall svg { width: 100%; height: auto; display: block; margin-top: 10px; }
+.odds { margin-top: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+.odds h3 { margin: 0 0 4px; font-size: 16px; }
+.odds p { margin: 0 0 12px; color: var(--ink2); font-size: 14px; }
+.oddrow { display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; align-items: end; }
+.oddrow div { text-align: center; font-size: 11.5px; color: var(--ink2); }
+.oddrow .bar { position: relative; height: 90px; display: flex; align-items: flex-end; justify-content: center; gap: 3px; }
+.oddrow .bar i { display: block; width: 34%; border-radius: 3px 3px 0 0; transition: height .6s; }
+.oddrow b { display: block; font-size: 12.5px; color: var(--ink); }
+
+/* ============================== 3 staircase ============================== */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.chips button { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 0 14px; min-height: 40px; cursor: pointer; font-size: 14px; color: var(--ink2); }
+.chips button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); font-weight: 700; }
+.typenote { font-size: 14px; color: var(--ink2); margin: 0 0 16px; min-height: 1.5em; }
+.stairs { display: flex; align-items: flex-end; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px 16px 0; overflow: hidden; }
+.step { flex: 1; display: flex; flex-direction: column; padding: 12px 10px 16px; overflow: hidden; border-top: 3px solid var(--ink);
+        background: linear-gradient(#efe8da, #e7dfcf); transition: height .8s cubic-bezier(.2, .8, .2, 1); min-width: 0; }
+.step + .step { border-left: 1px solid #d9d0bd; }
+.step .lab { font-size: 13px; color: var(--ink2); min-height: 38px; }
+.step .pct { font-family: var(--display); font-size: 32px; font-weight: 700; line-height: 1.1; }
+.step .one { font-size: 13px; font-weight: 700; min-height: 1.4em; }
+.step .ref { font-size: 12px; color: var(--b); margin-bottom: 8px; min-height: 1.3em; }
+.dots { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; width: 100%; max-width: 170px; margin-top: auto; align-content: start; }
+.dots i { display: block; aspect-ratio: 1; align-self: start; border-radius: 50%; background: #d6ccb8; transition: background .4s, box-shadow .4s; }
+.dots i.on { background: var(--ink); }
+.dots i.miss { background: transparent; box-shadow: inset 0 0 0 2px var(--b); }
+.growth { display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; align-items: end; margin-top: 18px; max-width: 640px; }
+.growth button { border: 0; background: none; padding: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 44px; justify-content: flex-end; }
+.growth i { display: block; width: 70%; background: #cbbfa8; border-radius: 3px 3px 0 0; transition: background .3s; }
+.growth button[aria-pressed="true"] i { background: var(--ink); }
+.growth span { font-size: 11px; color: var(--ink2); }
+.growth em { font-style: normal; font-size: 10.5px; color: var(--muted); }
+
+/* ============================== 4 periodic table ============================== */
+.ptable { display: grid; grid-template-columns: repeat(9, 1fr); gap: 8px; }
+.tile { perspective: 800px; aspect-ratio: 1 / 1.1; cursor: pointer; border: 0; padding: 0; background: none; }
+.tile .inner { position: relative; width: 100%; height: 100%; transition: transform .7s cubic-bezier(.3, 1.3, .5, 1); transform-style: preserve-3d; }
+.tile.flipped .inner { transform: rotateY(180deg); }
+.tile.gone { opacity: .25 !important; pointer-events: none; }
+.face { position: absolute; inset: 0; border-radius: 10px; backface-visibility: hidden; padding: 7px 8px; display: flex;
+        flex-direction: column; text-align: left; overflow: hidden; transition: background .5s, color .5s; }
+.face.front { border-top: 5px solid var(--cat); }
+.face .n { font-size: 11px; opacity: .85; }
+.face .sym { font-family: var(--display); font-weight: 700; font-size: clamp(20px, 2.4vw, 30px); line-height: 1; margin-top: auto; }
+.face .nm { font-size: 10.5px; line-height: 1.2; opacity: .9; margin-top: 3px; }
+.face.back { transform: rotateY(180deg); background: var(--ink); color: var(--paper); justify-content: space-between; gap: 3px; }
+.face.back .bar { display: flex; height: 12px; border-radius: 3px; overflow: hidden; }
+.face.back .bar i { display: block; height: 100%; }
+.face.back b { font-family: var(--display); font-size: 18px; line-height: 1.1; }
+.legend-row { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; margin-top: 16px; font-size: 13px; color: var(--ink2); }
+.ramp { display: inline-flex; border-radius: 4px; overflow: hidden; vertical-align: middle; }
+.ramp i { width: 22px; height: 12px; display: block; }
+
+/* ============================== 5 star map ============================== */
+.sky { background: radial-gradient(120% 90% at 50% 0%, var(--night2), var(--night)); border-radius: 22px; color: #e8ecf6;
+       padding: 22px; display: grid; grid-template-columns: 1fr 270px; gap: 20px; position: relative; }
+.sky canvas { width: 100%; height: auto; display: block; cursor: pointer; touch-action: manipulation; }
+.sky .side h3 { margin: 0 0 4px; font-size: 14px; color: #b8c2db; font-weight: 500; }
+.sky .yr { font-family: var(--display); font-size: 54px; font-weight: 700; line-height: 1; }
+.sky .yr small { font-size: 18px; color: #b8c2db; font-weight: 500; }
+.sky input[type=range] { width: 100%; accent-color: var(--gold); height: 44px; }
+.sky .stack { display: flex; height: 22px; border-radius: 4px; overflow: hidden; margin: 6px 0 12px; }
+.sky .stack i { display: block; height: 100%; transition: flex-grow .6s; }
+.sky .lg { display: grid; gap: 6px; font-size: 13px; color: #c9d1e6; }
+.sky .tip { position: absolute; pointer-events: none; background: #fbf8f2; color: var(--ink); font-size: 13px; padding: 8px 11px; max-width: 260px;
+            border-radius: 8px; display: none; box-shadow: 0 6px 20px rgba(0,0,0,.35); line-height: 1.4; }
+.sky .play { border: 1px solid #3a4769; background: transparent; color: #e8ecf6; border-radius: 999px; min-height: 44px; padding: 0 16px; cursor: pointer; }
+
+/* ============================== 6 scratch cards ============================== */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.scratch { position: relative; border-radius: 18px; overflow: hidden; min-height: 300px; background: var(--card); border: 1px solid var(--line); }
+.scratch .under { padding: 22px; display: flex; flex-direction: column; height: 100%; gap: 8px; }
+.scratch .under .big { font-family: var(--display); font-size: 64px; font-weight: 700; line-height: 1; color: var(--b); }
+.scratch .under p { margin: 0; color: var(--ink2); }
+.scratch .under .s { margin-top: auto; font-size: 12px; color: var(--muted); }
+.scratch .age { align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+                background: #f3e1d6; color: #9a4a22; border-radius: 4px; padding: 3px 7px; }
+.scratch canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity .6s; }
+
+/* ============================== 7 for you ============================== */
+.foryou { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.res { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+.res h3 { margin: 0 0 10px; font-family: var(--display); font-size: 21px; }
+.res ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.res li { font-size: 15px; color: var(--ink2); }
+.res li a { font-weight: 700; }
+.res.calm { background: #eaf2fc; border-color: #cfe0f6; }
+.tel { font-family: var(--display); font-weight: 700; color: var(--ink); white-space: nowrap; }
+.method { margin-top: 28px; font-size: 14px; color: var(--ink2); max-width: 820px; }
+.method h3 { font-family: var(--display); font-size: 21px; color: var(--ink); margin: 0 0 8px; }
+.method ul { padding-left: 18px; margin: 0; display: grid; gap: 6px; }
+
+footer { margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+
+/* ============================== responsive ============================== */
+@media (max-width: 900px) {
+  .ptable { grid-template-columns: repeat(6, 1fr); }
+  .sky { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr; }
+  .stairs { flex-direction: column; align-items: stretch; padding: 12px; gap: 8px; }
+  .step { height: auto !important; border-top: 0; border-left: 4px solid var(--ink) !important; border-radius: 8px;
+          display: grid; grid-template-columns: 1fr 150px; column-gap: 12px; }
+  .step .dots { grid-column: 2; grid-row: 1 / span 4; margin-top: 0; align-self: center; }
+  .step:nth-child(2) { margin-left: 10px; } .step:nth-child(3) { margin-left: 20px; }
+  .step:nth-child(4) { margin-left: 30px; } .step:nth-child(5) { margin-left: 40px; }
+}
+@media (max-width: 640px) {
+  main { padding: 0 16px 60px; }
+  .hero { padding-top: 40px; }
+  .num { font-size: 44px; }
+  .factor { padding-top: 48px; }
+  .halls, .foryou { grid-template-columns: 1fr; }
+  .ptable { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .step { grid-template-columns: 1fr 112px; }
+  .step:nth-child(3) { margin-left: 16px; } .step:nth-child(4) { margin-left: 22px; } .step:nth-child(5) { margin-left: 28px; }
+  .seesaws { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .saw { padding: 8px 8px 6px; border-radius: 14px; }
+  .saw h3 { flex-direction: column; font-size: 14px; }
+  .saw h3 .gap { padding-left: 0; font-size: 13px; }
+  .yearbars, .oddrow, .growth { gap: 3px; }
+  .yearbars button { min-height: 80px; }
+  .hall .big { font-size: 36px; }
+  .sky { padding: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<main>
+
+<!-- ============================== HERO ============================== -->
+<header class="hero">
+  <div class="eyebrow">HKDSE 2017–2025 · official open data</div>
+  <h1>What shapes a DSE result?<span class="zh">咩影響 DSE 成績？</span></h1>
+  <p class="lede">Nine years of official HKDSE results, six things linked to them. None of these decide <i>your</i> result. They show patterns across big groups of candidates, so you know what the numbers really say.</p>
+  <nav class="index" aria-label="Sections">
+    <a href="#f1"><span>1</span>Gender</a><a href="#f2"><span>2</span>Day vs non-day</a><a href="#f3"><span>3</span>Special needs</a>
+    <a href="#f4"><span>4</span>Subjects</a><a href="#f5"><span>5</span>Top scorers</a><a href="#f6"><span>6</span>Background</a><a href="#f7"><span>→</span>For you</a>
+  </nav>
+</header>
+
+<!-- ============================== 1 SEESAW ============================== -->
+<section class="factor" id="f1">
+  <div class="head"><div class="num">1</div><h2>The seesaw<small>翹翹板 · 性別</small></h2>
+    <p class="q">In which subjects do female and male candidates’ results lean apart?</p></div>
+  <p class="story" id="saw-story"></p>
+  <div class="howto">
+    <span class="key"><i class="dot" style="background:var(--a)"></i><b>Female</b></span>
+    <span class="key"><i class="dot" style="background:var(--b)"></i><b>Male</b></span>
+    <span>The side that sinks did better. The steeper the tilt, the bigger the gap (“2×” = twice as likely).</span>
+  </div>
+  <div class="controls">
+    <div class="toggle" id="saw-toggle"><button data-m="p5" aria-pressed="true">Level 5+</button><button data-m="ss" aria-pressed="false">Level 5**</button></div>
+    <div class="yearbox">
+      <span class="yrbig" id="saw-year">2025</span>
+      <input type="range" id="saw-range" min="2017" max="2025" value="2025" aria-label="Year">
+      <button class="pill" id="saw-play">▶ Play</button>
+    </div>
+  </div>
+  <div class="seesaws" id="seesaws"></div>
+  <button class="pill more" id="saw-more" aria-expanded="false">Show all subjects</button>
+  <p class="note" id="saw-ssnote" hidden>5** is a ranking inside Level 5 (about the top 10% of Level 5), not a fixed standard.</p>
+  <p class="note"><b>Does not show:</b> why a gap exists, or anything about one person’s ability. Boys and girls also choose different electives, so the people in each subject are not the same mix. Faded cards are small groups (under 100 female or male candidates).</p>
+  <p class="src">Source: HKEAA HKDSE results statistics, table 5a, day school candidates, 2017–2025. Share = candidates at that level ÷ candidates who sat the subject.</p>
+</section>
+
+<!-- ============================== 2 EXAM HALL ============================== -->
+<section class="factor" id="f2">
+  <div class="head"><div class="num">2</div><h2>The exam hall<small>試場座位表 · 日校 vs 非日校</small></h2>
+    <p class="q">If 100 seats stood for everyone, who would be sitting where?</p></div>
+  <p class="story" id="hall-story"></p>
+  <div class="howto">
+    <span class="key"><i class="dot" style="background:var(--a)"></i><b>Day-school candidates</b></span>
+    <span class="key"><i class="dot" style="background:var(--b)"></i><b>Non-day candidates</b></span><span>Non-day = private candidates, repeaters, evening school and others.</span>
+  </div>
+  <div class="controls">
+    <div class="toggle" id="hall-subj"><button data-s="chi" aria-pressed="true">Chinese</button><button data-s="eng" aria-pressed="false">English</button><button data-s="math" aria-pressed="false">Maths</button></div>
+  </div>
+  <div class="yearbars" id="hall-years" aria-label="Non-day share of 5** seats by year. Tap a year."></div>
+  <div class="halls">
+    <div class="hall"><h3 id="hall-a-t"></h3><div class="big" id="hall-a-n"></div><svg id="hall-a" viewBox="0 0 400 330" role="img"></svg></div>
+    <div class="hall"><h3 id="hall-b-t"></h3><div class="big" id="hall-b-n"></div><svg id="hall-b" viewBox="0 0 400 330" role="img"></svg></div>
+  </div>
+  <div class="odds">
+    <h3>But did it get harder for day-school students?</h3>
+    <p id="odds-text"></p>
+    <div class="oddrow" id="odds"></div>
+    <div class="howto" style="margin:10px 0 0"><span class="key"><i class="dot" style="background:var(--a)"></i>Day school</span><span class="key"><i class="dot" style="background:var(--b)"></i>Non-day</span><span>Bar = share of Level 5+ candidates who got 5**</span></div>
+  </div>
+  <p class="note"><b>Does not show:</b> how any seat was earned, or university places. “Non-day” is not the same as “mainland”: it includes private candidates, repeaters, evening-school students and others. Non-local candidates cannot apply through JUPAS with DSE results. 5** is a ranking inside Level 5, not a measure of ability.</p>
+  <p class="src">Source: HKEAA tables 5a (day school) and 5b (all candidates), 2017–2025. Non-day = all candidates − day school candidates.</p>
+</section>
+
+<!-- ============================== 3 STAIRCASE ============================== -->
+<section class="factor" id="f3">
+  <div class="head"><div class="num">3</div><h2>The staircase<small>樓梯 · 特殊教育需要</small></h2>
+    <p class="q">How far up do candidates with special educational needs climb?</p></div>
+  <p class="story" id="stair-story"></p>
+  <div class="howto">
+    <span class="key"><i class="dot" style="background:var(--ink)"></i>Candidates in the chosen group (each dot = 1%)</span>
+    <span class="key"><i class="dot" style="box-shadow:inset 0 0 0 2px var(--b)"></i>Extra dots if they climbed like all candidates</span>
+  </div>
+  <div class="chips" id="stair-groups" aria-label="Group"></div>
+  <p class="typenote" id="stair-typenote"></p>
+  <div class="stairs" id="stairs"></div>
+  <div class="growth" id="stair-years" aria-label="Candidates with special educational needs by year. Tap a year."></div>
+  <p class="note"><b>Does not show:</b> the effect of any one condition. Needs often overlap, and every number is a group, not a person. Many candidates sit with special exam arrangements (for example extra time or large print). The “all candidates” line counts candidates taking at least five Category A/B subjects, so it is a rough comparison.</p>
+  <p class="src">Source: HKEAA “Statistics on performance of candidates with special needs” (table 3g; 3f in 2017–2018) and table 3b (all candidates), 2017–2025. Category names are HKEAA’s own.</p>
+</section>
+
+<!-- ============================== 4 PERIODIC TABLE ============================== -->
+<section class="factor" id="f4">
+  <div class="head"><div class="num">4</div><h2>The periodic table of subjects<small>科目週期表 · 選科</small></h2>
+    <p class="q">How many take each subject, and how often does it end in 5**?</p></div>
+  <p class="story" id="pt-story"></p>
+  <div class="howto"><span><b>Small number</b> = candidates who sat. <b>Darker tile</b> = higher share of 5**. <b>Top stripe</b> = subject family. <b>Tap a tile</b> to flip it.</span></div>
+  <div class="controls">
+    <div class="toggle" id="pt-sort"><button data-k="fam" aria-pressed="true">By family</button><button data-k="n" aria-pressed="false">Most taken</button><button data-k="ss" aria-pressed="false">Most 5**</button></div>
+    <div class="yearbox">
+      <span class="yrbig" id="pt-year">2025</span>
+      <input type="range" id="pt-range" min="2017" max="2025" value="2025" aria-label="Year">
+    </div>
+  </div>
+  <div class="ptable" id="ptable"></div>
+  <div class="legend-row" id="plegend"></div>
+  <p class="note"><b>Does not show:</b> which subject is easier. Results depend on who chooses each subject: a small group that picks a subject because they are good at it will show more 5**.</p>
+  <p class="src">Source: HKEAA table 5a, day school candidates, Category A subjects, 2017–2025. Citizenship and Social Development (2024–) is graded Attained / Not attained only, so it is not shown.</p>
+</section>
+
+<!-- ============================== 5 STAR MAP ============================== -->
+<section class="factor" id="f5">
+  <div class="head"><div class="num">5</div><h2>The night sky<small>星圖 · 狀元學校</small></h2>
+    <p class="q">Where do top scorers come from, and what kinds of schools are they?</p></div>
+  <p class="story" id="sky-story"></p>
+  <div class="howto"><span>Faint dots: every local secondary school. <b>Bright stars:</b> schools with top scorers, bigger for more, coloured by school type. Tap a star for its name.</span></div>
+  <div class="sky" id="sky">
+    <canvas id="skycanvas" width="1200" height="820" aria-label="Map of Hong Kong secondary schools; schools with top scorers glow"></canvas>
+    <div class="side">
+      <h3>Top scorers from 2017 up to</h3>
+      <div class="yr" id="skyyear">2025</div>
+      <input type="range" id="skyrange" min="2017" max="2025" value="2025" aria-label="Year">
+      <button class="play" id="skyplay">▶ Play 2017–2025</button>
+      <h3 style="margin-top:18px">Share of top scorers</h3><div class="stack" id="stackA"></div>
+      <h3>Share of local secondary schools</h3><div class="stack" id="stackB"></div>
+      <div class="lg" id="skylegend"></div>
+    </div>
+    <div class="tip" id="skytip"></div>
+  </div>
+  <p class="note"><b>Does not show:</b> how good a school is for an average student. Top scorers are a tiny group (86 in nine years). Top scorer = 5** in seven subjects (2017–2023), or 5** in six subjects plus “Attained” in CSD (2024–2025). For 2024 HKEAA counts 12, but news reports name 11 schools; the 12th is left out.</p>
+  <p class="src">Source: top-scorer list compiled from news reports (HK01, HKET, SCMP, The Standard, Sing Tao) and checked against HKEAA’s yearly counts; school type and location from EDB’s School Location and Information (Nov 2026). Local schools = government, aided, Direct Subsidy Scheme (DSS) and private day schools; international, ESF and special schools are left out.</p>
+</section>
+
+<!-- ============================== 6 SCRATCH CARDS ============================== -->
+<section class="factor" id="f6">
+  <div class="head"><div class="num">6</div><h2>Scratch to find out<small>刮刮卡 · 背景因素</small></h2>
+    <p class="q">Some things around the exam are not in HKEAA’s tables. Guess first, then scratch.</p></div>
+  <p class="story">Results are not only about the exam room: <b class="hl">tutoring, stress and family background</b> sit around every candidate.</p>
+  <div class="cards" id="cards"></div>
+  <p class="note"><b>Context only:</b> these numbers come from other studies, not from DSE results, and some are old.</p>
+</section>
+
+<!-- ============================== 7 FOR YOU ============================== -->
+<section class="factor" id="f7">
+  <div class="head"><div class="num">→</div><h2>For you<small>俾應屆考生</small></h2>
+    <p class="q">Taking the DSE soon? Here is where the official help is.</p></div>
+  <p class="story">Every chart above is a group. <b class="hl">Your result is yours.</b> These links are the places to check facts and get support.</p>
+  <div class="foryou">
+    <div class="res"><h3>Check the numbers yourself</h3><ul>
+      <li><a href="https://www.hkeaa.edu.hk/en/HKDSE/assessment/exam_reports/exam_stat/" target="_blank" rel="noopener">HKEAA results statistics</a> — the official tables this page is built on.</li>
+      <li><a href="https://data.gov.hk/en-data/dataset/hkeaa-hkdesstat-result-table3-2025" target="_blank" rel="noopener">data.gov.hk</a> — the same tables as CSV files.</li>
+      <li><a href="https://www.jupas.edu.hk/en/" target="_blank" rel="noopener">JUPAS</a> — university entry requirements and admission scores.</li></ul></div>
+    <div class="res"><h3>Special needs and after results</h3><ul>
+      <li><a href="https://www.hkeaa.edu.hk/en/candidates/special_needs_candidates/" target="_blank" rel="noopener">HKEAA services to special needs candidates</a> — special exam arrangements such as extra time; ask your school early.</li>
+      <li><a href="https://www.hkeaa.edu.hk/en/hkdse/assessment/recheck_remark/" target="_blank" rel="noopener">Rechecking and remarking of results</a> — some candidates move up a level after remarking (four of the 86 top scorers here did).</li></ul></div>
+    <div class="res calm"><h3>Feeling the pressure? Talk to someone</h3><ul>
+      <li><a href="https://www.openup.hk/" target="_blank" rel="noopener">Open Up</a> — 24-hour online chat for young people · WhatsApp <span class="tel">9101 2012</span></li>
+      <li><a href="https://sbhk.org.hk/" target="_blank" rel="noopener">Samaritan Befrienders Hong Kong</a> · 24-hour hotline <span class="tel">2389 2222</span></li>
+      <li><a href="https://www.samaritans.org.hk/" target="_blank" rel="noopener">The Samaritans</a> · 24-hour hotline <span class="tel">2896 0000</span></li>
+      <li><a href="https://www.swd.gov.hk/en/" target="_blank" rel="noopener">Social Welfare Department</a> · hotline <span class="tel">2343 2255</span></li></ul></div>
+    <div class="res"><h3>How to read this page</h3><ul>
+      <li><b>Level 5+</b> follows fixed standards: anyone who meets them gets it.</li>
+      <li><b>5** and 5*</b> are rankings inside Level 5 (about the top 10% and next 30%).</li>
+      <li><b>Patterns are not causes.</b> A gap between groups does not say why it exists.</li></ul></div>
+  </div>
+  <div class="method">
+    <h3>Method</h3>
+    <ul>
+      <li>All result numbers are HKEAA open data on data.gov.hk (CSV), 2017–2025. Earlier years exist only as PDF. Percentages are recomputed from counts.</li>
+      <li>Checks in code: female + male = total for every subject, levels add up, all candidates ≥ day school, and totals match an earlier independent build.</li>
+      <li>HKEAA and EDB publish no results per school or per student, and no school banding, so every view is a group comparison.</li>
+      <li>Code and cleaned data: <code>scripts/</code> and <code>data/clean/</code> in the project repository. Built with help from Claude Code (GenAI log in <code>docs/genai_log.md</code>).</li>
+    </ul>
+  </div>
+</section>
+
+<footer>JOUR4046 Integrated Data-driven Storytelling · Leung Pak Hei · Data: HKEAA, EDB (data.gov.hk), OECD PISA 2022, Bray et al. (2011/12), HKFYG (2026).</footer>
+</main>
+
+<script src="gender.js"></script>
+<script src="data.js"></script>
+<script>
+/* =====================================================================
+   Shared helpers
+   ===================================================================== */
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs = {}, parent) => {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+};
+const $ = id => document.getElementById(id);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const A = css("--a"), B = css("--b");
+const fmt = n => n.toLocaleString("en-US");
+const pct = (a, b, d = 1) => b ? +(100 * a / b).toFixed(d) : 0;
+const YEARS = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
+// run fn the first time an element scrolls into view
+function onView(node, fn) {
+  new IntersectionObserver((es, ob) => es.forEach(e => { if (e.isIntersecting) { fn(); ob.disconnect(); } }),
+                           { threshold: 0.3 }).observe(node);
+}
+function setPressed(group, btn) { group.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === btn)); }
+function listJoin(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
+
+/* =====================================================================
+   1. Seesaw: tilt = how many times more likely one side is (log scale),
+   so a gap of 1.5% vs 0.6% still shows clearly.
+   ===================================================================== */
+const SAW_ALL = GENDER.subjects;
+const lean = (f, m) => Math.log2((m + 0.05) / (f + 0.05));       // > 0 leans male, < 0 leans female
+// stable order: female-leaning subjects first, by average lean over all years (Level 5+)
+const avgLean = s => { const v = Object.values(s.data).map(r => lean(r[2], r[3])); return v.reduce((a, b) => a + b, 0) / v.length; };
+const SAW = [...SAW_ALL].sort((a, b) => avgLean(a) - avgLean(b));
+const FIRST = ["chi", "eng", "math", "phy", "chem", "bio", "econ", "clit"];
+let sawMode = "p5", sawYear = 2025, sawAll = false, sawShown = false;
+const sawBox = $("seesaws");
+const saws = SAW.map(subj => {
+  const card = document.createElement("div"); card.className = "saw" + (subj.small ? " small" : "");
+  card.hidden = !FIRST.includes(subj.id);
+  const svg = el("svg", { viewBox: "0 0 260 150", role: "img" }, card);
+  el("rect", { x: 20, y: 136, width: 220, height: 3, rx: 1.5, fill: "#d9d0bd" }, svg);            // ground
+  el("path", { d: "M130 82 L112 136 L148 136 Z", fill: css("--ink") }, svg);                       // fulcrum
+  const plank = el("g", { class: "plank", style: "transform-origin:130px 80px" }, svg);
+  el("rect", { x: 20, y: 76, width: 220, height: 8, rx: 4, fill: "#5b544a" }, plank);
+  const wa = el("circle", { cx: 38, cy: 58, r: 16, fill: A }, plank);
+  const wb = el("circle", { cx: 222, cy: 58, r: 16, fill: B }, plank);
+  const ta = el("text", { x: 38, y: 30, "text-anchor": "middle", "font-size": 15, "font-weight": 700, fill: css("--ink") }, plank);
+  const tb = el("text", { x: 222, y: 30, "text-anchor": "middle", "font-size": 15, "font-weight": 700, fill: css("--ink") }, plank);
+  const h = document.createElement("h3");
+  h.innerHTML = `<span class="nm">${subj.en} <small>${subj.zh}</small></span><span class="gap"></span>`;
+  card.appendChild(h);
+  const flag = document.createElement("div"); flag.className = "flag"; card.appendChild(flag);
+  sawBox.appendChild(card);
+  return { card, plank, wa, wb, ta, tb, gap: h.querySelector(".gap"), flag, svg };
+});
+function times(f, m) {   // "2.1×" style ratio of the bigger share to the smaller one
+  const hi = Math.max(f, m), lo = Math.min(f, m);
+  if (lo === 0) return hi === 0 ? "level" : "only one side";
+  const r = hi / lo; return r < 1.05 ? "level" : r.toFixed(r < 10 ? 1 : 0) + "×";
+}
+function drawSaws() {
+  const ss = sawMode === "ss", dp = ss ? 2 : 1;
+  const ranked = [];
+  SAW.forEach((subj, i) => {
+    const s = saws[i], row = subj.data[sawYear];
+    s.card.classList.toggle("off", !row);
+    if (!row) {   // subject not offered this year (Liberal Studies after 2023)
+      s.plank.style.transform = "rotate(0deg)"; s.ta.textContent = s.tb.textContent = "";
+      s.gap.textContent = "not offered"; s.gap.style.color = css("--muted");
+      s.flag.textContent = subj.id === "ls" ? "Replaced by Citizenship and Social Development in 2024." : "";
+      return;
+    }
+    const [nf, nm] = row, f = ss ? row[4] : row[2], m = ss ? row[5] : row[3];
+    const L = lean(f, m), angle = sawShown ? Math.max(-22, Math.min(22, L * 16)) : 0;
+    s.plank.style.transform = `rotate(${angle}deg)`;
+    const sc = ss ? 6 : 2.2, ra = 9 + Math.sqrt(f) * sc, rb = 9 + Math.sqrt(m) * sc;   // ball size grows with the share
+    s.wa.setAttribute("r", ra); s.wa.setAttribute("cy", 76 - ra);
+    s.wb.setAttribute("r", rb); s.wb.setAttribute("cy", 76 - rb);
+    s.ta.setAttribute("y", 76 - 2 * ra - 7); s.tb.setAttribute("y", 76 - 2 * rb - 7);
+    s.ta.textContent = f.toFixed(dp) + "%"; s.tb.textContent = m.toFixed(dp) + "%";
+    const t = times(f, m), side = f > m ? "female" : "male";
+    s.gap.textContent = t === "level" ? "about level" : t === "only one side" ? `only ${side}s` : `${side} ${t}`;
+    s.gap.style.color = t === "level" ? css("--muted") : (f > m ? A : B);
+    s.flag.textContent = (subj.small ? "Small group · " : "") + `${fmt(nf)} female · ${fmt(nm)} male sat · gap ${Math.abs(f - m).toFixed(dp)} pts`;
+    s.svg.setAttribute("aria-label", `${subj.en}, ${sawYear}: female ${f}%, male ${m}% at ${ss ? "5**" : "Level 5+"}`);
+    if (!subj.small && subj.id !== "ls") ranked.push({ name: subj.en, L, f, m });
+  });
+  ranked.sort((a, b) => a.L - b.L);
+  const girls = ranked.filter(r => r.f > r.m).length, boys = ranked.filter(r => r.m > r.f).length;
+  const fem = ranked.slice(0, 2).filter(r => r.L < 0).map(r => r.name), mal = ranked.slice(-2).reverse().filter(r => r.L > 0).map(r => r.name);
+  const lvl = ss ? "5**" : "Level 5+";
+  $("saw-story").innerHTML =
+    `In <b>${sawYear}</b>, girls reached ${lvl} more often in <b class="fa">${girls}</b> subjects, boys in <b class="ma">${boys}</b>. ` +
+    `Girls were furthest ahead in <b class="fa">${listJoin(fem)}</b>; boys in <b class="ma">${listJoin(mal)}</b>.`;
+  $("saw-ssnote").hidden = !ss;
+}
+drawSaws();
+onView(sawBox, () => setTimeout(() => { sawShown = true; drawSaws(); }, 150));
+$("saw-toggle").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  sawMode = b.dataset.m; setPressed(e.currentTarget, b); drawSaws();
+});
+const sawRange = $("saw-range");
+function setSawYear(y) { sawYear = y; sawRange.value = y; $("saw-year").textContent = y; drawSaws(); }
+sawRange.addEventListener("input", () => { stopSawPlay(); sawShown = true; setSawYear(+sawRange.value); });
+let sawTimer = null;
+const sawPlay = $("saw-play");
+function stopSawPlay() { clearInterval(sawTimer); sawTimer = null; sawPlay.textContent = "▶ Play"; }
+sawPlay.addEventListener("click", () => {
+  if (sawTimer) return stopSawPlay();
+  sawShown = true; sawPlay.textContent = "❚❚ Pause";
+  let y = 2017; setSawYear(y);
+  sawTimer = setInterval(() => { y++; if (y > 2025) return stopSawPlay(); setSawYear(y); }, 1100);
+});
+$("saw-more").addEventListener("click", e => {
+  sawAll = !sawAll;
+  saws.forEach((s, i) => { s.card.hidden = !sawAll && !FIRST.includes(SAW[i].id); });
+  e.currentTarget.textContent = sawAll ? "Show fewer subjects" : `Show all ${SAW.length} subjects`;
+  e.currentTarget.setAttribute("aria-expanded", sawAll);
+});
+$("saw-more").textContent = `Show all ${SAW.length} subjects`;
+
+/* =====================================================================
+   2. Exam hall: 100 desks, coloured by group
+   ===================================================================== */
+const SUBJ_NAME = { chi: "Chinese", eng: "English", math: "Maths" };
+let hallSubj = "chi", hallYear = 2025, hallShown = false;
+function buildHall(svg) {
+  el("rect", { x: 150, y: 4, width: 100, height: 22, rx: 4, fill: "#e7dfcf" }, svg);            // invigilator desk
+  el("text", { x: 200, y: 19, "text-anchor": "middle", "font-size": 11, fill: css("--ink2") }, svg).textContent = "INVIGILATOR";
+  el("circle", { cx: 372, cy: 15, r: 11, fill: "none", stroke: css("--ink2"), "stroke-width": 1.5 }, svg);   // clock
+  el("line", { x1: 372, y1: 15, x2: 372, y2: 8, stroke: css("--ink2"), "stroke-width": 1.5 }, svg);
+  el("line", { x1: 372, y1: 15, x2: 377, y2: 17, stroke: css("--ink2"), "stroke-width": 1.5 }, svg);
+  const seats = [];
+  for (let r = 0; r < 10; r++) for (let c = 0; c < 10; c++) {
+    const x = 18 + c * 36 + (c >= 5 ? 14 : 0), y = 42 + r * 28.5;
+    const d = el("rect", { x, y, width: 28, height: 14, rx: 3, fill: "#d9d0bd", style: "transition:fill .5s" }, svg);
+    el("rect", { x: x + 8, y: y + 17, width: 12, height: 6, rx: 2, fill: "#cfc5b1" }, svg);   // chair
+    seats.push(d);
+  }
+  return seats;
+}
+const hallA = buildHall($("hall-a")), hallB = buildHall($("hall-b"));
+function fillHall(seats, nonDay, delay0) {
+  seats.forEach((d, i) => {   // fill from the back row forward so the change "walks in"
+    setTimeout(() => d.setAttribute("fill", (99 - i) < nonDay ? B : A), delay0 + i * 7);
+  });
+}
+const yb = $("hall-years");
+YEARS.forEach(y => {
+  const b = document.createElement("button"); b.dataset.y = y; b.setAttribute("aria-pressed", y === hallYear);
+  b.innerHTML = `<em></em><i></i><span>${String(y).slice(2) === "17" ? y : "’" + String(y).slice(2)}</span>`;
+  yb.appendChild(b);
+});
+const oddBox = $("odds");
+YEARS.forEach(y => { const d = document.createElement("div"); d.innerHTML = `<div class="bar"><i></i><i></i></div><b></b>${y}`; oddBox.appendChild(d); });
+function drawHalls() {
+  const H = HALL[hallSubj], v = H[hallYear], name = SUBJ_NAME[hallSubj];
+  const satSeats = Math.round(100 * v.satNon / v.sat), ssSeats = Math.round(100 * v.ssNon / v.ss);
+  $("hall-a-t").textContent = `Everyone who sat ${name} (${fmt(v.sat)})`;
+  $("hall-b-t").textContent = `Everyone who got 5** in ${name} (${fmt(v.ss)})`;
+  $("hall-a-n").innerHTML = `${satSeats} <small>of 100 seats are non-day</small>`;
+  $("hall-b-n").innerHTML = `${ssSeats} <small>of 100 seats are non-day</small>`;
+  $("hall-a").setAttribute("aria-label", `${satSeats} of 100 seats non-day among everyone who sat ${name}, ${hallYear}`);
+  $("hall-b").setAttribute("aria-label", `${ssSeats} of 100 seats non-day among everyone who got 5** in ${name}, ${hallYear}`);
+  if (hallShown) { fillHall(hallA, satSeats, 0); fillHall(hallB, ssSeats, 250); }
+  const first = H[2017], s17 = Math.round(100 * first.ssNon / first.ss);
+  const bigger = ssSeats > satSeats * 1.3;
+  $("hall-story").innerHTML = `In <b>${hallYear}</b>, non-day candidates held <b class="ma">${satSeats}</b> of every 100 seats in the ${name} exam` +
+    (bigger ? `, but <b class="ma hl">${ssSeats}</b> of every 100 top-grade (5**) seats.` : ` and <b class="ma">${ssSeats}</b> of every 100 top-grade (5**) seats.`) +
+    (hallYear !== 2017 ? ` In 2017 it was <b>${s17}</b>.` : "");
+  // year bars: non-day share of 5** seats
+  const maxS = Math.max(...YEARS.map(y => H[y].ssNon / H[y].ss));
+  yb.querySelectorAll("button").forEach(b => {
+    const r = H[b.dataset.y], s = Math.round(100 * r.ssNon / r.ss);
+    b.querySelector("i").style.height = `${Math.max(3, 52 * (r.ssNon / r.ss) / maxS)}px`;
+    b.querySelector("em").textContent = s;
+    b.setAttribute("aria-label", `${b.dataset.y}: ${s} of 100 5** seats non-day`);
+  });
+  // conversion: share of Level 5+ that became 5**
+  const conv = YEARS.map(y => H[y].convDay), lo = Math.min(...conv), hi = Math.max(...conv);
+  $("odds-text").innerHTML = `No. Among day-school candidates who reached Level 5 in ${name}, about <b>1 in 10</b> got 5** every year ` +
+    `(${lo}%–${hi}%), from 2017 to 2025. The 5** rule works inside Level 5, so the day-school share did not shrink.`;
+  [...oddBox.children].forEach((d, i) => {
+    const r = H[YEARS[i]], [bd, bn] = d.querySelectorAll("i");
+    bd.style.height = `${r.convDay * 3.2}px`; bd.style.background = A;
+    bn.style.height = `${(r.convNon || 0) * 3.2}px`; bn.style.background = B;
+    d.querySelector("b").textContent = r.convDay + "%";
+    d.title = `${YEARS[i]}: day school ${r.convDay}%, non-day ${r.convNon}%`;
+  });
+}
+drawHalls();
+onView(document.querySelector(".halls"), () => { hallShown = true; drawHalls(); });
+$("hall-subj").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  hallSubj = b.dataset.s; setPressed(e.currentTarget, b); hallShown = true; drawHalls();
+});
+yb.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  hallYear = +b.dataset.y; setPressed(yb, b); hallShown = true; drawHalls();
+});
+
+/* =====================================================================
+   3. Staircase: share of each group reaching each step, 100 dots per step
+   ===================================================================== */
+const STEPS = ["Sat the DSE", "Five subjects at Level 2+", "Five subjects at Level 3+", "Five subjects at Level 4+", "Five subjects at Level 5+"];
+const SEN_GROUPS = [
+  ["Total", "All with special needs", "All candidates with special educational needs who sat the DSE."],
+  ["Specific Learning Disabilities", "Specific Learning Disabilities", "For example dyslexia: difficulty with reading and writing. The largest group."],
+  ["Mental Derangement", "Mental Derangement", "HKEAA’s term for mental health conditions."],
+  ["Attention Deficit / Hyperactivity Disorder", "ADHD", "Attention Deficit / Hyperactivity Disorder."],
+  ["Autism Spectrum Disorder", "Autism", "Autism Spectrum Disorder."],
+  ["Oral Disabilities", "Oral Disabilities", "Speech difficulties."],
+  ["Aural Disabilities", "Aural Disabilities", "Hearing loss."],
+  ["Physical Disabilities", "Physical Disabilities", "Conditions that affect movement or the body."],
+  ["Visual Disabilities", "Visual Disabilities", "Low vision or blindness."],
+  ["Other Disabilities", "Other", "Other needs not in the groups above."]];
+let senGroup = "Total", senYear = 2025;
+const gBox = $("stair-groups");
+SEN_GROUPS.forEach(([k, label]) => {
+  const b = document.createElement("button"); b.textContent = label; b.dataset.g = k; b.setAttribute("aria-pressed", k === senGroup); gBox.appendChild(b);
+});
+const stairBox = $("stairs");
+const stepEls = STEPS.map((s, i) => {
+  const d = document.createElement("div"); d.className = "step";
+  d.style.height = `${290 + i * 46}px`;
+  d.innerHTML = `<div class="lab">${s}</div><div class="pct"></div><div class="one"></div><div class="ref"></div><div class="dots">${"<i></i>".repeat(100)}</div>`;
+  stairBox.appendChild(d); return d;
+});
+const gy = $("stair-years");
+const senMax = Math.max(...YEARS.map(y => SEN[y].Total[0]));
+YEARS.forEach(y => {
+  const b = document.createElement("button"); b.dataset.y = y; b.setAttribute("aria-pressed", y === senYear);
+  b.innerHTML = `<em>${fmt(SEN[y].Total[0])}</em><i style="height:${Math.round(44 * SEN[y].Total[0] / senMax)}px"></i><span>${y}</span>`;
+  b.setAttribute("aria-label", `${y}: ${fmt(SEN[y].Total[0])} candidates with special educational needs sat`);
+  gy.appendChild(b);
+});
+function oneIn(p, n) { return p === 0 ? "none this year" : p >= 10 ? "" : n < 20 ? `${n} candidate${n > 1 ? "s" : ""}` : `about 1 in ${Math.round(100 / p)}`; }
+function drawStairs() {
+  const row = SEN[senYear][senGroup], ref = SEN_ALL[senYear], meta = SEN_GROUPS.find(g => g[0] === senGroup);
+  const label = meta[1];
+  if (!row) {
+    $("stair-typenote").textContent = `${meta[2]} HKEAA did not report this group separately in ${senYear}.`;
+    stepEls.forEach(s => { s.querySelector(".pct").textContent = "–"; s.querySelector(".one").textContent = ""; s.querySelector(".ref").textContent = "";
+      s.querySelectorAll(".dots i").forEach(d => d.className = ""); });
+    $("stair-story").innerHTML = `No separate figures for <b>${label}</b> in ${senYear}. Pick another year.`;
+    return;
+  }
+  const small = row[0] < 100 ? ` Small group: ${row[0]} candidates, so numbers jump around from year to year.` : "";
+  $("stair-typenote").textContent = meta[2] + small;
+  row.forEach((n, i) => {
+    const s = stepEls[i], p = pct(n, row[0]), r = pct(ref[i], ref[0]);
+    s.querySelector(".pct").textContent = i === 0 ? fmt(n) : p + "%";
+    s.querySelector(".one").textContent = i === 0 ? "candidates" : oneIn(p, n);
+    s.querySelector(".ref").textContent = i === 0 ? "" : `All candidates: ${r}%`;
+    const on = Math.round(p), refOn = Math.round(r);
+    s.querySelectorAll(".dots i").forEach((d, j) => {
+      setTimeout(() => { d.className = j < on ? "on" : j < refOn ? "miss" : ""; }, i * 110 + j * 4);
+    });
+  });
+  const p2 = pct(row[1], row[0], 0), r2 = pct(ref[1], ref[0], 0), p4 = pct(row[3], row[0]), r4 = pct(ref[3], ref[0]);
+  const who = senGroup === "Total" ? "special educational needs" : `<b>${label}</b>`;
+  $("stair-story").innerHTML = `In <b>${senYear}</b>, <b>${fmt(row[0])}</b> candidates with ${who} sat the DSE. ` +
+    `<b class="hl">${p2} in 100</b> got five subjects at Level 2+, compared with <b class="ma">${r2} in 100</b> of all candidates. ` +
+    `At Level 4+ it was <b>${p4}%</b> vs <b class="ma">${r4}%</b>.`;
+}
+drawStairs();
+gBox.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; senGroup = b.dataset.g; setPressed(gBox, b); drawStairs(); });
+gy.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; senYear = +b.dataset.y; setPressed(gy, b); drawStairs(); });
+
+/* =====================================================================
+   4. Periodic table: tile darkness = 5** share, stripe = family
+   ===================================================================== */
+const FAM = { Core: "#1e1c19", Maths: "#7a5cc8", Science: "#1baf7a", Humanities: "#eb6834", Business: "#eda100", Tech: "#2a78d6", Arts: "#e87ba4" };
+const RAMP = ["#e3eefc", "#b7d3f6", "#6da7ec", "#2a78d6", "#184f95"];   // validated blue steps
+const BINS = [0.75, 1.25, 2, 3];                                         // 5** share cut points (%)
+const binOf = v => BINS.filter(c => v >= c).length;
+const SPLIT_COL = ["#184f95", "#2a78d6", "#6da7ec", "#c3c2b7", "#d6d0c3", "#e2dccf", "#ece7dc", "#f4efe6"];
+let ptYear = 2025, ptSort = "fam";
+const pt = $("ptable");
+const tiles = SUBJ.map((s, i) => {
+  const t = document.createElement("button"); t.className = "tile"; t.dataset.i = i;
+  t.innerHTML = `<div class="inner"><div class="face front" style="--cat:${FAM[s.fam]}">
+      <span class="n"></span><span class="sym">${s.sym}</span><span class="nm">${s.name}</span></div>
+      <div class="face back"><span class="n">${s.name} ${s.zh}</span><b></b><span class="n p5"></span>
+      <div class="bar"></div><span class="n">5** 5* 5 · 4 3 2 1 U</span></div></div>`;
+  t.addEventListener("click", () => t.classList.toggle("flipped"));
+  t.style.opacity = 0; t.style.transform = "translateY(14px)";
+  t.style.transition = `opacity .5s ${i * 30}ms, transform .6s ${i * 30}ms cubic-bezier(.3,1.4,.5,1)`;
+  pt.appendChild(t); return t;
+});
+function ptStats(s) { const d = s.data[ptYear]; if (!d) return null; return { n: d.n, ss: pct(d.split[0], d.n, 2), p5: pct(d.split[0] + d.split[1] + d.split[2], d.n), split: d.split }; }
+function drawTable() {
+  SUBJ.forEach((s, i) => {
+    const t = tiles[i], st = ptStats(s), front = t.querySelector(".front");
+    t.classList.toggle("gone", !st);
+    if (!st) { t.querySelector(".n").textContent = "not offered"; front.style.background = "#ece7dc"; return; }
+    const bin = binOf(st.ss);
+    front.style.background = RAMP[bin]; front.style.color = bin >= 3 ? "#fbf8f2" : "#1e1c19";
+    t.querySelector(".n").textContent = st.n >= 1000 ? (st.n / 1000).toFixed(1) + "k" : st.n;
+    t.querySelector(".back b").textContent = st.ss.toFixed(1) + "% got 5**";
+    t.querySelector(".p5").textContent = `${st.p5}% Level 5+ · ${fmt(st.n)} sat`;
+    t.querySelector(".bar").innerHTML = st.split.map((v, j) => `<i style="width:${100 * v / st.n}%;background:${SPLIT_COL[j]}"></i>`).join("");
+    t.setAttribute("aria-label", `${s.name}, ${ptYear}: ${fmt(st.n)} sat, ${st.ss}% got 5**. Tap to flip.`);
+  });
+  const el2 = SUBJ.map(s => ({ s, st: ptStats(s) })).filter(x => x.st && x.s.fam !== "Core");
+  const most = [...el2].sort((a, b) => b.st.n - a.st.n)[0];
+  const big = el2.filter(x => x.st.n >= 1000).sort((a, b) => b.st.ss - a.st.ss).slice(0, 3);
+  const small = el2.filter(x => x.st.n < 1000).length;
+  $("pt-story").innerHTML = `In <b>${ptYear}</b>, the most-taken elective was <b>${most.s.name}</b> (${fmt(most.st.n)} candidates). ` +
+    `Among electives with 1,000+ candidates, <b class="hl">${listJoin(big.map(x => x.s.name))}</b> ended in 5** most often ` +
+    `(${big.map(x => x.st.ss.toFixed(1) + "%").join(", ")}), compared with about 1% in Chinese and English.`;
+  sortTable();
+}
+// reorder tiles; FLIP animation so tiles glide to their new place
+function sortTable() {
+  const order = SUBJ.map((s, i) => ({ i, s, st: ptStats(s) }));
+  if (ptSort === "n") order.sort((a, b) => (b.st ? b.st.n : -1) - (a.st ? a.st.n : -1));
+  if (ptSort === "ss") order.sort((a, b) => (b.st ? b.st.ss : -1) - (a.st ? a.st.ss : -1));
+  const first = tiles.map(t => t.getBoundingClientRect());
+  order.forEach(o => pt.appendChild(tiles[o.i]));
+  tiles.forEach((t, i) => {
+    const last = t.getBoundingClientRect(), dx = first[i].left - last.left, dy = first[i].top - last.top;
+    if (!dx && !dy || t.style.opacity === "0") return;
+    t.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: "none" }], { duration: 650, easing: "cubic-bezier(.3,1.2,.5,1)" });
+  });
+}
+drawTable();
+onView(pt, () => tiles.forEach(t => { t.style.opacity = ""; t.style.transform = "none"; }));
+$("pt-range").addEventListener("input", e => { ptYear = +e.target.value; $("pt-year").textContent = ptYear; drawTable(); });
+$("pt-sort").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  ptSort = b.dataset.k; setPressed(e.currentTarget, b); sortTable();
+});
+$("plegend").innerHTML =
+  `<span>Share of 5** <span class="ramp">${RAMP.map(c => `<i style="background:${c}"></i>`).join("")}</span> under 0.75% → 3%+</span>` +
+  Object.entries(FAM).map(([f, c]) => `<span class="key"><i style="width:14px;height:5px;background:${c};display:inline-block;border-radius:2px"></i>${f}</span>`).join("");
+
+/* =====================================================================
+   5. Night sky: every local school a faint dot, top-scorer schools glow
+   ===================================================================== */
+const TCOL = { "Government": "#7fb0f0", "Aided": "#f08a5d", "DSS": "#3fd0a0", "Private": "#f2c14e" };
+const TLABEL = { "Government": "Government", "Aided": "Aided", "DSS": "Direct Subsidy Scheme (DSS)", "Private": "Private" };
+const cv = $("skycanvas"), ctx = cv.getContext("2d");
+const W = cv.width, H = cv.height, LON0 = 113.83, LON1 = 114.44, LAT0 = 22.18, LAT1 = 22.56;
+const px = s => [(s.lon - LON0) / (LON1 - LON0) * W, (LAT1 - s.lat) / (LAT1 - LAT0) * H];
+let skyYear = 2025, hoverStar = null;
+const bg = SCHOOLS.map(([lon, lat]) => ({ p: px({ lon, lat }), tw: Math.random() * 6.28 }));
+const countUpTo = st => st.years.filter(y => y <= skyYear).length;
+function drawSky(t) {
+  ctx.clearRect(0, 0, W, H);
+  bg.forEach(b => {
+    ctx.globalAlpha = .4 + .2 * Math.sin(t / 900 + b.tw);
+    ctx.fillStyle = "#c9d4ef"; ctx.beginPath(); ctx.arc(b.p[0], b.p[1], 2.4, 0, 6.29); ctx.fill();
+  });
+  ctx.globalAlpha = .5; ctx.fillStyle = "#c9d4ef"; ctx.font = "600 22px 'DM Sans', sans-serif"; ctx.textAlign = "center";
+  [["NEW TERRITORIES", 114.12, 22.48], ["KOWLOON", 114.19, 22.355], ["HONG KONG ISLAND", 114.19, 22.215], ["LANTAU", 113.93, 22.25]]
+    .forEach(([n, lon, lat]) => { const [x, y] = px({ lon, lat }); ctx.fillText(n, x, y); });
+  ctx.globalAlpha = 1;
+  TOP.forEach((st, k) => {
+    const n = countUpTo(st); if (!n) return;
+    const [x, y] = px(st), col = TCOL[st.type];
+    const r = 3 + Math.sqrt(n) * 4.2, pulse = 1 + .08 * Math.sin(t / 600 + k);
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r * 3.6 * pulse);
+    g.addColorStop(0, col); g.addColorStop(.25, col + "aa"); g.addColorStop(1, col + "00");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 3.6 * pulse, 0, 6.29); ctx.fill();
+    ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(x, y, r * .5, 0, 6.29); ctx.fill();
+    if (hoverStar === st) { ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, r + 8, 0, 6.29); ctx.stroke(); }
+  });
+  requestAnimationFrame(drawSky);
+}
+requestAnimationFrame(drawSky);
+function drawStacks() {
+  const types = Object.keys(TCOL), cntA = {}, cntB = {};
+  types.forEach(k => { cntA[k] = 0; cntB[k] = 0; });
+  SCHOOLS.forEach(s => cntB[s[2]]++);
+  let schoolsWith = 0;
+  TOP.forEach(st => { const n = countUpTo(st); cntA[st.type] += n; if (n) schoolsWith++; });
+  const totA = Object.values(cntA).reduce((a, b) => a + b, 0), totB = SCHOOLS.length;
+  const fill = (id, cnt, tot) => { $(id).innerHTML = types.map(k => `<i style="flex-grow:${cnt[k]};background:${TCOL[k]}" title="${k} ${Math.round(cnt[k] / tot * 100)}%"></i>`).join(""); };
+  fill("stackA", cntA, totA); fill("stackB", cntB, totB);
+  $("skylegend").innerHTML = types.map(k =>
+    `<span class="key"><i class="dot" style="background:${TCOL[k]}"></i>${TLABEL[k]}: <b>${Math.round(cntA[k] / totA * 100)}%</b> of top scorers vs ${Math.round(cntB[k] / totB * 100)}% of schools</span>`).join("");
+  $("skyyear").innerHTML = skyYear === 2017 ? "2017" : `2017<small>–</small>${String(skyYear).slice(2)}`;
+  const dss = Math.round(cntA.DSS / totA * 100), dssS = Math.round(cntB.DSS / totB * 100);
+  $("sky-story").innerHTML = `${skyYear === 2017 ? "In 2017" : `From 2017 to ${skyYear}`}, <b>${totA}</b> top scorers came from just <b>${schoolsWith}</b> of ${totB} local secondary schools. ` +
+    `DSS schools are <b>${dssS}%</b> of schools but produced <b class="hl">${dss}%</b> of top scorers.`;
+}
+drawStacks();
+const range = $("skyrange");
+let playTimer = null;
+range.addEventListener("input", () => { clearInterval(playTimer); skyYear = +range.value; drawStacks(); });
+$("skyplay").addEventListener("click", () => {
+  clearInterval(playTimer); skyYear = 2017; range.value = 2017; drawStacks();
+  playTimer = setInterval(() => { if (skyYear >= 2025) return clearInterval(playTimer); skyYear++; range.value = skyYear; drawStacks(); }, 900);
+});
+const tip = $("skytip");
+function showTip(e) {
+  const rect = cv.getBoundingClientRect(), sx = W / rect.width;
+  const mx = (e.clientX - rect.left) * sx, my = (e.clientY - rect.top) * sx;
+  hoverStar = null; let best = 1e9;
+  TOP.forEach(st => {
+    const n = countUpTo(st); if (!n) return;
+    const [x, y] = px(st), d = Math.hypot(x - mx, y - my);
+    if (d < 26 + Math.sqrt(n) * 4 && d < best) { best = d; hoverStar = st; }
+  });
+  if (hoverStar) {
+    const s = hoverStar, ys = s.years.filter(y => y <= skyYear), n = ys.length;
+    tip.innerHTML = `<b>${s.en}</b><br>${s.zh} · ${TLABEL[s.type]} · ${s.district}<br>${n} top scorer${n > 1 ? "s" : ""}: ${[...new Set(ys)].join(", ")}`;
+    const host = $("sky").getBoundingClientRect();
+    let left = e.clientX - host.left + 14; if (left > host.width - 270) left = Math.max(8, e.clientX - host.left - 270);
+    tip.style.left = left + "px"; tip.style.top = (e.clientY - host.top + 14) + "px"; tip.style.display = "block";
+  } else tip.style.display = "none";
+}
+cv.addEventListener("pointermove", showTip);
+cv.addEventListener("pointerdown", showTip);
+cv.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { hoverStar = null; tip.style.display = "none"; } });
+
+/* =====================================================================
+   6. Scratch cards: real, cited numbers under a scratchable foil
+   ===================================================================== */
+const CARDS = [
+  { q: "What share of Form 6 students had private tutoring in the past year?", big: "71.8%",
+    text: "of S6 students in a survey of 16 schools had private tutoring.", src: "Bray et al., 2011/12 survey, 1,646 students", age: "Data from 2012" },
+  { q: "What share of DSE candidates report high stress before results day?", big: "≈46%",
+    text: "of surveyed DSE candidates reported high stress before results.", src: "HKFYG DSE 2026 survey, 445 candidates", age: "Data from 2026" },
+  { q: "How big is the maths gap between the most and least advantaged 15-year-olds?", big: "65 pts",
+    text: "in PISA maths, between the top and bottom quarter by family background.", src: "OECD PISA 2022, Hong Kong", age: "Age 15, not DSE" }];
+const cardBox = $("cards");
+CARDS.forEach(c => {
+  const d = document.createElement("div"); d.className = "scratch";
+  d.innerHTML = `<div class="under"><span class="age">${c.age}</span><div class="big">${c.big}</div><p>${c.text}</p><div class="s">Source: ${c.src}</div></div><canvas aria-label="Scratch card: ${c.q} Scratch to reveal."></canvas>`;
+  cardBox.appendChild(d);
+  const can = d.querySelector("canvas"), g = can.getContext("2d");
+  const size = () => { const r = d.getBoundingClientRect(); can.width = r.width * 2; can.height = r.height * 2; paint(); };
+  function paint() {   // the foil: warm metallic gradient + question text
+    const gr = g.createLinearGradient(0, 0, can.width, can.height);
+    gr.addColorStop(0, "#d9cdb4"); gr.addColorStop(.5, "#efe6d2"); gr.addColorStop(1, "#cbbd9f");
+    g.globalCompositeOperation = "source-over"; g.fillStyle = gr; g.fillRect(0, 0, can.width, can.height);
+    for (let k = 0; k < 900; k++) { g.fillStyle = `rgba(255,255,255,${Math.random() * .25})`; g.fillRect(Math.random() * can.width, Math.random() * can.height, 2, 2); }
+    g.fillStyle = "#1e1c19"; g.font = `700 ${Math.min(can.width * .065, 54)}px Fraunces, Georgia, serif`;
+    wrap(c.q, 44, 110, can.width - 88, Math.min(can.width * .08, 66));
+    g.font = `500 ${Math.min(can.width * .042, 34)}px "DM Sans", sans-serif`; g.fillStyle = "#57524a";
+    g.fillText("✦ Make a guess, then scratch here", 44, can.height - 60);
+  }
+  function wrap(text, x, y, maxW, lh) {
+    let line = "";
+    text.split(" ").forEach(w => { const t = line + w + " "; if (g.measureText(t).width > maxW) { g.fillText(line, x, y); line = w + " "; y += lh; } else line = t; });
+    g.fillText(line, x, y);
+  }
+  let down = false, cleared = false;
+  const scratch = e => {
+    if (!down || cleared) return;
+    const r = can.getBoundingClientRect(), x = (e.clientX - r.left) * 2, y = (e.clientY - r.top) * 2;
+    g.globalCompositeOperation = "destination-out"; g.beginPath(); g.arc(x, y, 46, 0, 6.29); g.fill();
+  };
+  can.addEventListener("pointerdown", e => { down = true; can.setPointerCapture(e.pointerId); scratch(e); });
+  can.addEventListener("pointermove", scratch);
+  can.addEventListener("pointerup", () => {
+    down = false;
+    const px2 = g.getImageData(0, 0, can.width, can.height).data; let clear = 0;
+    for (let k = 3; k < px2.length; k += 64) if (px2[k] === 0) clear++;
+    if (clear / (px2.length / 64) > .4) { cleared = true; can.style.opacity = 0; can.style.pointerEvents = "none"; }
+  });
+  can.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { cleared = true; can.style.opacity = 0; can.style.pointerEvents = "none"; } });
+  can.tabIndex = 0;
+  document.fonts.ready.then(size); addEventListener("resize", () => { if (!cleared) size(); });
+});
+</script>
+</body>
+</html>
