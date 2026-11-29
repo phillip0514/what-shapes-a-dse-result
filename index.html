@@ -160,6 +160,11 @@ h2 small { font-family: var(--sans); font-size: 15px; font-weight: 700; color: v
 .sky .lg { display: grid; gap: 6px; font-size: 13px; color: #c9d1e6; }
 .sky .tip { position: absolute; pointer-events: none; background: #fbf8f2; color: var(--ink); font-size: 13px; padding: 8px 11px; max-width: 260px;
             border-radius: 8px; display: none; box-shadow: 0 6px 20px rgba(0,0,0,.35); line-height: 1.4; }
+.sky .views { display: flex; gap: 6px; margin: 12px 0 4px; }
+.sky .views button { flex: 1; border: 1px solid #3a4769; background: transparent; color: #c9d1e6; border-radius: 999px; min-height: 44px; padding: 0 10px; cursor: pointer; font: inherit; font-size: 13px; }
+.sky .views button[aria-pressed=true] { background: #e8ecf6; color: #141a2b; border-color: #e8ecf6; font-weight: 600; }
+.sky select { width: 100%; min-height: 44px; border-radius: 10px; border: 1px solid #3a4769; background: #1b2338; color: #e8ecf6; font: inherit; font-size: 14px; padding: 0 10px; }
+.sky .tip .row + .row { margin-top: 6px; padding-top: 6px; border-top: 1px solid #e4ddd0; }
 .sky .play { border: 1px solid #3a4769; background: transparent; color: #e8ecf6; border-radius: 999px; min-height: 44px; padding: 0 16px; cursor: pointer; }
 
 /* ============================== 6 scratch cards ============================== */
@@ -328,7 +333,7 @@ footer { margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--line);
   <div class="head"><div class="num">5</div><h2>The night sky<small>星圖 · 狀元學校</small></h2>
     <p class="q">Where do top scorers come from, and what kinds of schools are they?</p></div>
   <p class="story" id="sky-story"></p>
-  <div class="howto"><span>Faint dots: every local secondary school. <b>Bright stars:</b> schools with top scorers, bigger for more, coloured by school type. Tap a star for its name.</span></div>
+  <div class="howto"><span>Faint dots: every local secondary school. <b>Bright stars:</b> schools with top scorers, bigger for more, coloured by school type. Tap a star for its name. Stars are packed close in Kowloon and Hong Kong Island: tap <b>Zoom: city</b>, or pick a school from the list.</span></div>
   <div class="sky" id="sky">
     <canvas id="skycanvas" width="1200" height="820" aria-label="Map of Hong Kong secondary schools; schools with top scorers glow"></canvas>
     <div class="side">
@@ -336,13 +341,19 @@ footer { margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--line);
       <div class="yr" id="skyyear">2025</div>
       <input type="range" id="skyrange" min="2017" max="2025" value="2025" aria-label="Year">
       <button class="play" id="skyplay">▶ Play 2017–2025</button>
+      <div class="views" role="group" aria-label="Map view">
+        <button id="viewAll" aria-pressed="true">All Hong Kong</button>
+        <button id="viewCity" aria-pressed="false">Zoom: city</button>
+      </div>
+      <label for="skypick"><h3 style="margin-top:10px">Or pick a school</h3></label>
+      <select id="skypick"></select>
       <h3 style="margin-top:18px">Share of top scorers</h3><div class="stack" id="stackA"></div>
       <h3>Share of local secondary schools</h3><div class="stack" id="stackB"></div>
       <div class="lg" id="skylegend"></div>
     </div>
     <div class="tip" id="skytip"></div>
   </div>
-  <p class="note"><b>Does not show:</b> how good a school is for an average student. Top scorers are a tiny group (86 in nine years). Top scorer = 5** in seven subjects (2017–2023), or 5** in six subjects plus “Attained” in CSD (2024–2025). For 2024 HKEAA counts 12, but news reports name 11 schools; the 12th is left out.</p>
+  <p class="note"><b>Does not show:</b> how good a school is for an average student. Top scorers are a tiny group (86 in nine years). Top scorer = 5** in seven subjects (2017–2023), or 5** in six subjects plus “Attained” in CSD (2024–2025). For 2024 HKEAA counts 12, but news reports name 11 schools; the 12th is left out. Coastline: Natural Earth (whole map) and © OpenStreetMap contributors (city zoom).</p>
   <p class="src">Source: top-scorer list compiled from news reports (HK01, HKET, SCMP, The Standard, Sing Tao) and checked against HKEAA’s yearly counts; school type and location from EDB’s School Location and Information (Nov 2026). Local schools = government, aided, Direct Subsidy Scheme (DSS) and private day schools; international, ESF and special schools are left out.</p>
 </section>
 
@@ -384,7 +395,7 @@ footer { margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--line);
       <li>All result numbers are HKEAA open data on data.gov.hk (CSV), 2017–2025. Earlier years exist only as PDF. Percentages are recomputed from counts.</li>
       <li>Checks in code: female + male = total for every subject, levels add up, all candidates ≥ day school, and totals match an earlier independent build.</li>
       <li>HKEAA and EDB publish no results per school or per student, and no school banding, so every view is a group comparison.</li>
-      <li>Code and cleaned data: <code>scripts/</code> and <code>data/clean/</code> in the project repository. Built with help from Claude Code (GenAI log in <code>docs/genai_log.md</code>).</li>
+      <li>Code and cleaned data: <code>scripts/</code> and <code>data/clean/</code> in the project repository. Built with help from Claude Code.</li>
     </ul>
   </div>
 </section>
@@ -394,6 +405,7 @@ footer { margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--line);
 
 <script src="gender.js"></script>
 <script src="data.js"></script>
+<script src="hkcoast.js"></script>
 <script>
 /* =====================================================================
    Shared helpers
@@ -739,19 +751,31 @@ $("plegend").innerHTML =
 const TCOL = { "Government": "#7fb0f0", "Aided": "#f08a5d", "DSS": "#3fd0a0", "Private": "#f2c14e" };
 const TLABEL = { "Government": "Government", "Aided": "Aided", "DSS": "Direct Subsidy Scheme (DSS)", "Private": "Private" };
 const cv = $("skycanvas"), ctx = cv.getContext("2d");
-const W = cv.width, H = cv.height, LON0 = 113.83, LON1 = 114.44, LAT0 = 22.18, LAT1 = 22.56;
-const px = s => [(s.lon - LON0) / (LON1 - LON0) * W, (LAT1 - s.lat) / (LAT1 - LAT0) * H];
+const W = cv.width, H = cv.height;
+// two views with the same aspect ratio: all of Hong Kong, and the dense city core (Kowloon + north Hong Kong Island)
+const VIEWS = { all: { lon0: 113.81, lon1: 114.468, lat0: 22.165, lat1: 22.575, dot: 2.4 },
+                city: { lon0: 114.105, lon1: 114.275, lat0: 22.245, lat1: 22.351, dot: 4 } };
+let view = VIEWS.all;
+const px = s => [(s.lon - view.lon0) / (view.lon1 - view.lon0) * W, (view.lat1 - s.lat) / (view.lat1 - view.lat0) * H];
 let skyYear = 2025, hoverStar = null;
-const bg = SCHOOLS.map(([lon, lat]) => ({ p: px({ lon, lat }), tw: Math.random() * 6.28 }));
+const bg = SCHOOLS.map(([lon, lat]) => ({ lon, lat, tw: Math.random() * 6.28 }));
 const countUpTo = st => st.years.filter(y => y <= skyYear).length;
 function drawSky(t) {
   ctx.clearRect(0, 0, W, H);
+  // land: the real Hong Kong coastline (Natural Earth 1:10m), so the dots sit on a map you can recognise
+  // (city zoom uses the detailed OpenStreetMap coastline as lines only)
+  const city = view === VIEWS.city, shapes = city ? (window.HK_COAST_CITY || []) : (window.HK_COAST || []);
+  ctx.globalAlpha = 1; ctx.beginPath();
+  shapes.forEach(line => line.forEach(([lon, lat], i) => { const [x, y] = px({ lon, lat }); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }));
+  if (!city) { ctx.fillStyle = "rgba(122,142,196,.16)"; ctx.fill(); }
+  ctx.strokeStyle = "rgba(186,203,242,.7)"; ctx.lineWidth = city ? 4 : 3; ctx.lineJoin = "round"; ctx.lineCap = "round"; ctx.stroke();
   bg.forEach(b => {
     ctx.globalAlpha = .4 + .2 * Math.sin(t / 900 + b.tw);
-    ctx.fillStyle = "#c9d4ef"; ctx.beginPath(); ctx.arc(b.p[0], b.p[1], 2.4, 0, 6.29); ctx.fill();
+    const [bx, by] = px(b); ctx.fillStyle = "#c9d4ef"; ctx.beginPath(); ctx.arc(bx, by, view.dot, 0, 6.29); ctx.fill();
   });
   ctx.globalAlpha = .5; ctx.fillStyle = "#c9d4ef"; ctx.font = "600 22px 'DM Sans', sans-serif"; ctx.textAlign = "center";
-  [["NEW TERRITORIES", 114.12, 22.48], ["KOWLOON", 114.19, 22.355], ["HONG KONG ISLAND", 114.19, 22.215], ["LANTAU", 113.93, 22.25]]
+  (view === VIEWS.all ? [["NEW TERRITORIES", 114.12, 22.48], ["KOWLOON", 114.19, 22.355], ["HONG KONG ISLAND", 114.19, 22.215], ["LANTAU", 113.93, 22.25]]
+                       : [["KOWLOON", 114.215, 22.343], ["HONG KONG ISLAND", 114.225, 22.252]])
     .forEach(([n, lon, lat]) => { const [x, y] = px({ lon, lat }); ctx.fillText(n, x, y); });
   ctx.globalAlpha = 1;
   TOP.forEach((st, k) => {
@@ -778,6 +802,7 @@ function drawStacks() {
   fill("stackA", cntA, totA); fill("stackB", cntB, totB);
   $("skylegend").innerHTML = types.map(k =>
     `<span class="key"><i class="dot" style="background:${TCOL[k]}"></i>${TLABEL[k]}: <b>${Math.round(cntA[k] / totA * 100)}%</b> of top scorers vs ${Math.round(cntB[k] / totB * 100)}% of schools</span>`).join("");
+  if (window.skyPickReady) fillPick();
   $("skyyear").innerHTML = skyYear === 2017 ? "2017" : `2017<small>–</small>${String(skyYear).slice(2)}`;
   const dss = Math.round(cntA.DSS / totA * 100), dssS = Math.round(cntB.DSS / totB * 100);
   $("sky-story").innerHTML = `${skyYear === 2017 ? "In 2017" : `From 2017 to ${skyYear}`}, <b>${totA}</b> top scorers came from just <b>${schoolsWith}</b> of ${totB} local secondary schools. ` +
@@ -792,25 +817,66 @@ $("skyplay").addEventListener("click", () => {
   playTimer = setInterval(() => { if (skyYear >= 2025) return clearInterval(playTimer); skyYear++; range.value = skyYear; drawStacks(); }, 900);
 });
 const tip = $("skytip");
+function tipHTML(st) {
+  const ys = st.years.filter(y => y <= skyYear), n = ys.length;
+  return `<div class="row"><b>${st.en}</b><br>${st.zh} · ${TLABEL[st.type]} · ${st.district}<br>${n} top scorer${n > 1 ? "s" : ""}: ${[...new Set(ys)].join(", ")}</div>`;
+}
+function placeTip(cx, cy) {   // cx, cy: position inside the .sky box, in CSS px
+  const host = $("sky").getBoundingClientRect();
+  tip.style.display = "block";
+  let left = cx + 14; if (left + tip.offsetWidth > host.width - 8) left = Math.max(8, cx - tip.offsetWidth - 14);
+  let top = cy + 14; if (top + tip.offsetHeight > host.height - 8) top = Math.max(8, cy - tip.offsetHeight - 14);
+  tip.style.left = left + "px"; tip.style.top = top + "px";
+}
 function showTip(e) {
   const rect = cv.getBoundingClientRect(), sx = W / rect.width;
   const mx = (e.clientX - rect.left) * sx, my = (e.clientY - rect.top) * sx;
-  hoverStar = null; let best = 1e9;
+  const minR = 20 * sx;   // at least a 40 px wide target on screen, whatever the map size
+  const hits = [];
   TOP.forEach(st => {
     const n = countUpTo(st); if (!n) return;
     const [x, y] = px(st), d = Math.hypot(x - mx, y - my);
-    if (d < 26 + Math.sqrt(n) * 4 && d < best) { best = d; hoverStar = st; }
+    if (x < 0 || x > W || y < 0 || y > H) return;
+    if (d < Math.max(minR, 3 + Math.sqrt(n) * 4.2 + 10)) hits.push([d, st]);
   });
-  if (hoverStar) {
-    const s = hoverStar, ys = s.years.filter(y => y <= skyYear), n = ys.length;
-    tip.innerHTML = `<b>${s.en}</b><br>${s.zh} · ${TLABEL[s.type]} · ${s.district}<br>${n} top scorer${n > 1 ? "s" : ""}: ${[...new Set(ys)].join(", ")}`;
-    const host = $("sky").getBoundingClientRect();
-    let left = e.clientX - host.left + 14; if (left > host.width - 270) left = Math.max(8, e.clientX - host.left - 270);
-    tip.style.left = left + "px"; tip.style.top = (e.clientY - host.top + 14) + "px"; tip.style.display = "block";
-  } else tip.style.display = "none";
+  hits.sort((a, b) => a[0] - b[0]);
+  hoverStar = hits.length ? hits[0][1] : null;
+  if (!hits.length) { tip.style.display = "none"; return; }
+  const more = hits.length > 3 ? `<div class="row" style="color:#6b665d">+${hits.length - 3} more nearby. ${view === VIEWS.all ? "Tap <b>Zoom: city</b> to spread them out." : "Pick one from <b>Or pick a school</b>."}</div>` : "";
+  tip.innerHTML = hits.slice(0, 3).map(h => tipHTML(h[1])).join("") + more;
+  const host = $("sky").getBoundingClientRect();
+  placeTip(e.clientX - host.left, e.clientY - host.top);
+  $("skypick").value = String(TOP.indexOf(hoverStar));
 }
-cv.addEventListener("pointermove", showTip);
+cv.addEventListener("pointermove", e => { if (e.pointerType === "mouse") showTip(e); });
 cv.addEventListener("pointerdown", showTip);
+// school picker: works without aiming at the map at all
+const pick = $("skypick");
+function fillPick() {
+  const keep = pick.value;
+  const list = TOP.map((st, i) => ({ st, i, n: countUpTo(st) })).filter(o => o.n)
+    .sort((a, b) => b.n - a.n || a.st.en.localeCompare(b.st.en));
+  pick.innerHTML = `<option value="">Choose one of ${list.length} schools…</option>` +
+    list.map(o => `<option value="${o.i}">${o.st.en} (${o.n})</option>`).join("");
+  if (list.some(o => String(o.i) === keep)) pick.value = keep;
+}
+pick.addEventListener("change", () => {
+  if (pick.value === "") { hoverStar = null; tip.style.display = "none"; return; }
+  const st = TOP[+pick.value];
+  const inCity = st.lon > VIEWS.city.lon0 && st.lon < VIEWS.city.lon1 && st.lat > VIEWS.city.lat0 && st.lat < VIEWS.city.lat1;
+  if (!inCity && view === VIEWS.city) setView("all");
+  hoverStar = st; tip.innerHTML = tipHTML(st);
+  const rect = cv.getBoundingClientRect(), host = $("sky").getBoundingClientRect(), [x, y] = px(st);
+  placeTip(rect.left - host.left + x / W * rect.width, rect.top - host.top + y / H * rect.height);
+});
+function setView(k) {
+  view = VIEWS[k]; hoverStar = null; tip.style.display = "none"; pick.value = "";
+  $("viewAll").setAttribute("aria-pressed", k === "all"); $("viewCity").setAttribute("aria-pressed", k === "city");
+}
+$("viewAll").addEventListener("click", () => setView("all"));
+$("viewCity").addEventListener("click", () => setView("city"));
+window.skyPickReady = true; fillPick();
+document.addEventListener("pointerdown", e => { if (e.target !== cv && e.target !== pick) { hoverStar = null; tip.style.display = "none"; } });
 cv.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { hoverStar = null; tip.style.display = "none"; } });
 
 /* =====================================================================
